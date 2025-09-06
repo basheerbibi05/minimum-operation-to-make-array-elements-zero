@@ -1,0 +1,28 @@
+class Solution:
+    def minOperations(self, queries):
+        ans = 0
+
+        # Precompute powers of 4 up to 10^9
+        limits = [1]
+        while limits[-1] <= 10**9:
+            limits.append(limits[-1] * 4)
+
+        # Process each query
+        for l, r in queries:
+            total_steps = 0
+
+            # Iterate over step groups
+            for k in range(1, len(limits)):
+                start = max(l, limits[k - 1])
+                end = min(r, limits[k] - 1)
+
+                if start > end:
+                    continue
+
+                count = end - start + 1
+                total_steps += count * k
+
+            # Convert float → int explicitly
+            ans += (total_steps + 1) // 2  # same as math.ceil(total_steps / 2) but returns int
+
+        return ans
